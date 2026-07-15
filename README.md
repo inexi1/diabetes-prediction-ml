@@ -2,7 +2,7 @@
 
 A comparison of four machine learning algorithms — Random Forest, Support Vector Machine, Gradient Boosting, and a Neural Network — for predicting diabetes risk from patient clinical data. Includes full exploratory data analysis, statistical significance testing, hyperparameter tuning, and an interactive dashboard.
 
-**[View the live dashboard](#)** ← link goes here once deployed
+**[View the live dashboard](https://inexi1.github.io/diabetes-prediction-ml/diabetes_dashboard.html)**
 **[View the analysis notebook](./diabetes_prediction_analysis.ipynb)**
 
 ---
