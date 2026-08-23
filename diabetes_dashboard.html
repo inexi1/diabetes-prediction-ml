@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diabetes Cohort — Clinical Dashboard</title>
+<title>Diabetes Cohort - Clinical Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@300;400;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -276,11 +276,11 @@
   <header class="mast">
     <div>
       <div class="eyebrow">Clinical Dataset / 100,000 Patient Records</div>
-      <h1 class="title">A Cohort in <em>Numbers</em>—<br>The Anatomy of Diabetes Risk.</h1>
+      <h1 class="title">A Cohort in <em>Numbers</em>-<br>The Anatomy of Diabetes Risk.</h1>
     </div>
     <div class="mast-meta">
       <div><b>Source</b> &nbsp; diabetes_dataset_with_notes.csv</div>
-      <div><b>Span</b> &nbsp;&nbsp;&nbsp; 2015 — 2022</div>
+      <div><b>Span</b> &nbsp;&nbsp;&nbsp; 2015 - 2022</div>
       <div><b>Records</b>&nbsp; 100,000 patients · 17 features</div>
     </div>
   </header>
@@ -331,7 +331,7 @@
         <div class="panel-num">FIG · 01</div>
       </div>
       <div id="chart-age"></div>
-      <div class="panel-note">Risk climbs steeply after age 45. The 61–75 band carries the heaviest diabetic load — roughly 20% prevalence. Childhood and young-adult diabetes remains rare in this cohort.</div>
+      <div class="panel-note">Risk climbs steeply after age 45. The 61–75 band carries the heaviest diabetic load - roughly 20% prevalence. Childhood and young-adult diabetes remains rare in this cohort.</div>
     </section>
 
     <section class="panel col-4">
@@ -408,7 +408,7 @@
 
     <section class="panel col-12">
       <div class="panel-head">
-        <div class="panel-title">Age × BMI — <em>diabetes rate heat-map</em></div>
+        <div class="panel-title">Age × BMI - <em>diabetes rate heat-map</em></div>
         <div class="panel-num">FIG · 09</div>
       </div>
       <div id="chart-heatmap"></div>
@@ -417,7 +417,7 @@
 
     <section class="panel col-12">
       <div class="panel-head">
-        <div class="panel-title">BMI vs HbA1c — <em>diabetic vs non-diabetic</em> (stratified sample, n=2,000)</div>
+        <div class="panel-title">BMI vs HbA1c - <em>diabetic vs non-diabetic</em> (stratified sample, n=2,000)</div>
         <div class="legend">
           <span><span class="legend-dot d1"></span>Diabetic</span>
           <span><span class="legend-dot d0"></span>Non-diabetic</span>
@@ -479,7 +479,7 @@ const DATA = {"totals": {"records": 100000, "diabetic": 8500, "rate": 8.5, "avg_
 // ============== STATE ==============
 const FILTERS = { gender:'all', age:'all', bmi:'all' };
 
-// Since we pre-computed aggregates (not raw rows), filters re-scope by approximating —
+// Since we pre-computed aggregates (not raw rows), filters re-scope by approximating -
 // when a filter is active we show the matching pre-computed slice if available,
 // otherwise the overall view is used and the filter chip dims related panels.
 // For real filtering we'd need raw rows; here filter chips re-emphasize the relevant slice.
@@ -500,7 +500,7 @@ function heatColor(rate){
 function renderKPIs(){
   const t = DATA.totals;
   const kpis = [
-    {label:'Total patients', val:(t.records/1000).toFixed(0)+'K', sub:'2015 — 2022'},
+    {label:'Total patients', val:(t.records/1000).toFixed(0)+'K', sub:'2015 - 2022'},
     {label:'Diabetes prevalence', val:t.rate.toFixed(1), unit:'%', alert:true, sub:t.diabetic.toLocaleString()+' diagnosed'},
     {label:'Mean age', val:t.avg_age.toFixed(1), unit:'yrs', sub:'cohort-wide'},
     {label:'Mean BMI', val:t.avg_bmi.toFixed(1), sub:'overweight range'},
@@ -602,9 +602,9 @@ function renderHeatmap(){
       if(c){
         const color = heatColor(c.rate);
         const text = c.rate>=30 ? '#1a1208' : 'var(--ink)';
-        html += `<div class="hm-cell" style="background:${color};color:${text}" title="${a} × BMI ${b} — n=${c.count}, rate ${c.rate}%">${c.rate.toFixed(1)}%</div>`;
+        html += `<div class="hm-cell" style="background:${color};color:${text}" title="${a} × BMI ${b} - n=${c.count}, rate ${c.rate}%">${c.rate.toFixed(1)}%</div>`;
       } else {
-        html += `<div class="hm-cell empty">—</div>`;
+        html += `<div class="hm-cell empty">-</div>`;
       }
     });
     html += `</div>`;
